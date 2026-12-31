@@ -2,44 +2,46 @@
 #
 # Keyed by the T1-*/T2-* source codes in tracker.yaml (watchlist.sources).
 # STATUS.md's "As of" date = this file's `last_run`.
-last_run: 2026-12-31T14:18:57Z
+last_run: 2026-12-31T21:52:21Z
 sources:
   T1-01:
     seen_refs:
       - "https://eur-lex.europa.eu/smartapi/cgi/sga_doc?smartapi!celexplus!prod!DocNumber&lg=EN&type_doc=COMfinal&an_doc=2026&nu_doc=0681"
       - "/oeil/en/document-summary?id=1915140"
       - "https://eur-lex.europa.eu/LexUriServ/LexUriServ.do?uri=SWD:2026:0681:FIN:EN:PDF"
-    last_seen_at: 2026-12-31T14:18:57Z
+      - "https://www.europarl.europa.eu/RegData/docs_autres_institutions/commission_europeenne/com/2026/0681/COM_COM(2026)0681_EN.pdf"
+      - "https://connectfolx.europarl.europa.eu/connefof/app/exp/COM(2026)0681"
+    last_seen_at: 2026-12-31T21:52:21Z
   T1-02:
     last_seen_hash: "sha256:5fe43718f23ffef1b9d77e9288ed738b3a19e361aa60dc73f6015cfd02a7fee8"
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T1-03:
-    last_seen_hash: "sha256:1e971d4f40993e27b76da30b0cd075b88bdc643507c7fc5755bf78dffc7c905e"
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_hash: "sha256:5f6891beb9f6d3c765749292d4d9d88c1f61a12e3fb88c95cbf86f1a518486d7"
+    last_seen_at: 2026-12-31T21:52:21Z
   T1-04:
     last_status: 404
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T1-05:
     seen_refs: []
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T1-06:
     seen_refs: []
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T1-07:
     seen_refs: []
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T1-08:
     seen_refs: []
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T1-09:
     seen_refs: []
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T1-10:
     seen_refs: []
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T1-11:
-    last_seen_hash: "sha256:66938f00c76b9e46bb8cb8a5a55d1a54800731770288ffaaf26ec043f2fd039f"
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_hash: "sha256:9ced482453fdd7ef80ce3e3fe7d43babac476bbda3066b9795a4ade1dccb679e"
+    last_seen_at: 2026-12-31T21:52:21Z
   T1-12:
     seen_refs:
       - "/en/our-work/opinions-information-reports/opinions/eu-kids-act"
@@ -48,7 +50,7 @@ sources:
       - "/en/our-work/opinions-information-reports/opinions/eu-kids-act/opinions"
       - "https://dm-publicapi.eesc.europa.eu/v1/documents/EESC-2026-02644-00-01-PA-TRA-EN.docx/pdf"
       - "/en/news-media/articles/eu-kids-act-protecting-children-online-while-safeguarding-their-rights"
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T1-13:
     seen_refs:
       - "/en/our-work/opinions/cdr-2921-2026"
@@ -63,7 +65,7 @@ sources:
       - "/en/our-work/opinions/cdr-1790-2026"
       - "/en/our-work/opinions/cdr-2147-2026"
       - "/en/our-work/opinions/cdr-2441-2026"
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T1-14:
     seen_refs:
       - "/data-protection/our-work/publications/opinions/2026-12-22-opinion-442026-regulation-european-border-and-coast-guard-recast"
@@ -71,7 +73,7 @@ sources:
       - "/data-protection/our-work/publications/opinions/2026-12-11-edps-opinion-422026-signing-and-conclusion-agreement-between-european-union-and-peru-cooperation-between-europol-and-peruvian-competent"
       - "/data-protection/our-work/publications/opinions/2026-12-07-edps-opinion-412026-signing-provisional-application-and-conclusion-protocol-implementation-sustainable-fisheries-partnership-agreement"
       - "/data-protection/our-work/publications/opinions/2026-11-27-edps-opinion-402026-regulation-management-conservation-and-control-measures-applicable-area-application-southern-indian-ocean-fisheries"
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T1-15:
     seen_refs:
       - "https://zoek.officielebekendmakingen.nl/kst-1286981.html"
@@ -111,7 +113,7 @@ sources:
       - "https://zoek.officielebekendmakingen.nl/kst-1275374.html"
       - "https://zoek.officielebekendmakingen.nl/blg-1219006.html"
       - "https://zoek.officielebekendmakingen.nl/kst-36200-XV-O.html"
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T1-16:
     seen_refs:
       - "https://zoek.officielebekendmakingen.nl/kst-1286068.html"
@@ -264,7 +266,7 @@ sources:
       - "https://zoek.officielebekendmakingen.nl/kst-22112-4418.html"
       - "https://zoek.officielebekendmakingen.nl/kst-22112-4419.html"
       - "https://zoek.officielebekendmakingen.nl/blg-1267313.html"
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T1-17:
     seen_refs:
       - "https://zoek.officielebekendmakingen.nl/kst-1285803.html"
@@ -417,7 +419,7 @@ sources:
       - "https://zoek.officielebekendmakingen.nl/kst-21501-34-394.html"
       - "https://zoek.officielebekendmakingen.nl/blg-1076066.html"
       - "https://zoek.officielebekendmakingen.nl/kst-21501-34-392.html"
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T1-18:
     seen_refs:
       - "https://zoek.officielebekendmakingen.nl/kst-1287422.html"
@@ -570,7 +572,7 @@ sources:
       - "https://zoek.officielebekendmakingen.nl/kst-21501-33-1192.html"
       - "https://zoek.officielebekendmakingen.nl/kst-21501-33-1191.html"
       - "https://zoek.officielebekendmakingen.nl/blg-1242909.html"
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T2-01:
     seen_refs:
       - "https://eukidsact.substack.com/p/eu-kids-act-bulletin-6"
@@ -579,7 +581,7 @@ sources:
       - "https://eukidsact.substack.com/p/eu-kids-act-bulletin-3-89b"
       - "https://eukidsact.substack.com/p/eu-kids-act-bulletin-2"
       - "https://eukidsact.substack.com/p/eu-kids-act-bulletin-1"
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T2-02:
     seen_refs:
       - "https://netzpolitik.org/?p=545112"
@@ -607,7 +609,7 @@ sources:
       - "https://netzpolitik.org/?p=544275"
       - "https://netzpolitik.org/?p=544220"
       - "https://netzpolitik.org/?p=544197"
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T2-03:
     seen_refs:
       - "/blog/"
@@ -633,7 +635,8 @@ sources:
       - "/blog/road-to-the-state-of-the-european-union-policy-wishlist-series-iv/"
       - "https://lisboncouncil.net"
       - "https://creativecommons.org/licenses/by/4.0/"
-    last_seen_at: 2026-12-31T14:18:57Z
+      - "https://socialmediaban.lisboncouncil.net/kids-act-journey"
+    last_seen_at: 2026-12-31T21:52:21Z
   T2-04:
     seen_refs:
       - "https://eurochild.org/news/from-local-practice-to-eu-policy-the-power-of-investing-in-grassroots-organisations-and-voices/"
@@ -644,7 +647,8 @@ sources:
       - "https://eurochild.org/news/eurochilds-national-partner-networks-meet-on-the-eu-strategy-on-the-rights-of-the-child/"
       - "https://eurochild.org/news/finding-strength-in-coming-together/"
       - "https://eurochild.org/news/daphne-child-wraps-up-from-local-action-to-european-impact/"
-    last_seen_at: 2026-12-31T14:18:57Z
+      - "https://eurochild.org/news/feed/"
+    last_seen_at: 2026-12-31T21:52:21Z
   T2-05:
     seen_refs:
       - "https://edri.org/?post_type=work&p=63970"
@@ -667,10 +671,21 @@ sources:
       - "https://edri.org/?post_type=event&p=63850"
       - "https://edri.org/?post_type=event&p=63847"
       - "https://edri.org/?post_type=work&p=63834"
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T2-06:
-    last_seen_hash: "sha256:ea2b285c0521ccb6c3b244100db1686def1120036da9e868baedbedd967d575d"
-    last_seen_at: 2026-12-31T14:18:57Z
+    seen_refs:
+      - "https://5rightsfoundation.com/a-new-standard-for-child-digital-safety-and-wellbeing/"
+      - "https://5rightsfoundation.com/the-year-we-moved-beyond-social-media-bans/"
+      - "https://5rightsfoundation.com/un-scientific-panel-warns-ai-threatens-childrens-rights-as-calls-grow-for-urgent-action/"
+      - "https://5rightsfoundation.com/5rights-evidence-cited-in-landmark-uk-ruling-against-meta/"
+      - "https://5rightsfoundation.com/uk-government-commits-to-expert-review-of-technology-in-schools-following-calls-for-greater-scrutiny/"
+      - "https://5rightsfoundation.com/eu-fines-tiktok-e1-9-billion-over-addictive-design-in-record-dsa-enforcement-action/"
+      - "https://5rightsfoundation.com/uk-government-must-put-childrens-safety-at-the-heart-of-its-ai-ambitions-says-5rights/"
+      - "https://5rightsfoundation.com/new-uk-parliamentary-report-on-ai-and-childrens-safety-draws-heavily-on-5rights-expertise/"
+      - "https://5rightsfoundation.com/uk-social-media-ban-must-help-build-safe-tech-for-kids-not-a-jenga-tower-of-regulation/"
+      - "https://5rightsfoundation.com/uk-government-misses-opportunity-to-protect-children-from-loot-boxes/"
+      - "https://5rightsfoundation.com/certify-tech-protect-kids-5rights-sets-out-priorities-for-eu-kids-act-in-official-consultation-response/"
+    last_seen_at: 2026-12-31T21:52:21Z
   T2-07:
     seen_refs:
       - "/press-releases/commissions-record-fine-tiktok-addictive-design-sends-strong-signal-design-changes"
@@ -680,7 +695,7 @@ sources:
       - "/press-releases/new-eu-merger-guidelines-are-not-free-pass-market-concentration-and-higher-prices"
       - "/press-releases/meta-fails-effectively-tackle-scams-eu-commission-confirms-consumer-concerns"
       - "/press-releases/consumer-groups-ask-allianz-address-misleading-green-claims"
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
   T2-08:
     seen_refs:
       - "https://www.eunews.it/?p=474762"
@@ -693,4 +708,4 @@ sources:
       - "https://www.eunews.it/?p=474745"
       - "https://www.eunews.it/?p=474746"
       - "https://www.eunews.it/?p=474714"
-    last_seen_at: 2026-12-31T14:18:57Z
+    last_seen_at: 2026-12-31T21:52:21Z
