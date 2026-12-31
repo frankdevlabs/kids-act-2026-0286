@@ -1,0 +1,231 @@
+# Document register — the SINGLE source of truth for every official document on the file.
+# sources/README.md is its *rendered* table (edit this YAML, then mirror the table; never the table alone).
+#
+# Field reference:
+#   id            stable institutional id (COM-…, ST-…, WK-…, CM-…, OEIL-…, EESC-…)
+#   title         quoted descriptive title
+#   body          institution: Commission | Council | Parliament | EESC | CoR | <Member State> | …
+#   date          ISO YYYY-MM-DD
+#   limite        bool — true for Council LIMITE documents
+#   url           authoritative URL (also: celex)
+#   mirror        public copy when the authoritative URL is restricted (LIMITE)
+#   register      Council register reference
+#   national_parliament  national-parliament record hosting a LIMITE text
+#   local / local_cover / local_annex / local_init / local_add1…  committed file path(s)
+#   access        omit = fully public; else cite-only | screenshot-only | not-public |
+#                 public-released | public-via-register | public-via-journalist | public-via-national-parliament
+#   lead_source   (`>-` block, optional) credit the lead that surfaced the document when it reached the
+#                 repo via something other than its own institutional feed (e.g. a T3 Bluesky tip): who/what
+#                 flagged it, the watchlist code, the tip URL + date, one clause on why it counts as the lead
+#   leading_service / mandatory_consultees / notes   prose context (notes is a `>-` block)
+
+
+documents:
+  - id: COM-2026-681
+    title: "EU Kids Act — proposal for a Regulation \"EU Keeping Internet Digital Spaces Accountable and Trustworthy\""
+    body: Commission
+    date: 2026-09-17
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-13321-2026-INIT/en/pdf
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0681
+    register: "ST 13321/26"
+    mandatory_consultees: "European Economic and Social Committee"
+    local: sources/commission/COM-2026-681_proposal_2026-09-17.pdf
+    notes: >-
+      The proposal this repo tracks. 43 articles in nine chapters, 76 recitals; legal basis Art 114
+      TFEU. The hosted copy is the one sent to the Council as ST 13321/26 (18 September 2026).
+  - id: SWD-2026-681
+    title: "Staff working document — analysis of impacts"
+    body: Commission
+    date: 2026-09-17
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-13321-2026-ADD-1/en/pdf
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026SC0681
+    register: "ST 13321/26 ADD 1"
+    local: sources/commission/SWD-2026-681_analysis-of-impacts_2026-09-17.pdf
+    notes: >-
+      Not a formal impact assessment; the Council progress report says that the proposal has none.
+  - id: COM-2026-680
+    title: "Communication \"An EU approach to online child safety\""
+    body: Commission
+    date: 2026-09-17
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-13422-2026-INIT/en/pdf
+    register: "ST 13422/26"
+    local: sources/commission/COM-2026-680_communication-child-safety-online_2026-09-17.pdf
+    notes: >-
+      Policy paper published with the proposal.
+  - id: PANEL-2026-07-13
+    title: "Report of the co-chairs of the Special Panel on Child Safety Online"
+    body: "Special panel (Commission)"
+    date: 2026-07-13
+    limite: false
+    url: https://commission.europa.eu/document/download/d833504d-5ec3-4fac-945f-38e7d0bd5326_en?filename=Special-panel-report.pdf
+    notes: >-
+      Co-chairs Jörg M. Fegert and Maria Melchior. The Commission built the proposal on it.
+  - id: FAQ-KIDS-ACT
+    title: "Commission questions and answers: the Kids Act explained"
+    body: Commission
+    date: 2026-09-17
+    limite: false
+    url: https://digital-strategy.ec.europa.eu/en/faqs/kids-act-explained
+    notes: >-
+      Web page; can change without notice.
+  - id: WK-15222-2026
+    title: "Presentation by the Commission to the Audiovisual and Media Working Party"
+    body: Council
+    date: 2026-10-02
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-15222-2026-INIT/en/pdf
+    register: "WK 15222/2026"
+    access: "public-via-register"
+    local: sources/council/WK-15222-2026_commission-presentation_2026-10-02.pdf
+    notes: >-
+      Slides per chapter.
+  - id: ST-14416-2026
+    title: "Note — optional consultation of the Committee of the Regions"
+    body: Council
+    date: 2026-10-16
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/ST-14416-2026-INIT/en/pdf
+    register: "ST 14416/26"
+    access: "public-via-register"
+    local: sources/council/ST-14416-2026_consultation-cor_2026-10-16.pdf
+    notes: >-
+      COREPER decided on 21 October 2026; opinion requested by 5 February 2027.
+  - id: ST-15088-2026
+    title: "Presidency progress report"
+    body: Council
+    date: 2026-11-06
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-15088-2026-INIT/en/pdf
+    register: "ST 15088/26"
+    local: sources/council/ST-15088-2026_progress-report_2026-11-06.pdf
+    notes: >-
+      Main points raised by delegations, without names of Member States.
+  - id: ST-15131-2026
+    title: "Presidency steering note for the policy debate of 20 November 2026"
+    body: Council
+    date: 2026-11-06
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-15131-2026-INIT/en/pdf
+    register: "ST 15131/26"
+    local: sources/council/ST-15131-2026_steering-note-policy-debate_2026-11-06.pdf
+    notes: >-
+      For the Education, Youth, Culture and Sport Council.
+  - id: ST-16454-2026
+    title: "First Presidency compromise text — Chapter III and related definitions and recitals"
+    body: Council
+    date: 2026-12-01
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/ST-16454-2026-INIT/en/pdf
+    mirror: https://cdn.netzpolitik.org/wp-upload/2026/12/26-12-01_16454-26.pdf
+    mirror_2: https://aeur.eu/f/oqy
+    register: "ST 16454/26"
+    access: "public-via-journalist"
+    local: sources/council/ST-16454-2026_council-presidency-compromise_2026-12-01.pdf
+    notes: >-
+      Not on the public register (404 on 31 December 2026). Hosted copy from netzpolitik.org, an
+      image scan. The text was read from the copy of Agence Europe, which has a text layer, and
+      checked against page images. For the working party meetings of 2 and 9 December 2026.
+  - id: OEIL-2026-0286
+    title: "Procedure file 2026/0286(COD)"
+    body: Parliament
+    date: 2026-09-17
+    limite: false
+    url: https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0286(COD)
+    notes: >-
+      Lead committee, rapporteurs, opinions, dates.
+  - id: EP-RES-2025-11-26
+    title: "Resolution on the protection of minors online (not legislative)"
+    body: Parliament
+    date: 2025-11-26
+    limite: false
+    url: https://eur-lex.europa.eu/eli/C/2026/1708/oj
+    register: "OJ C, C/2026/1708, 24.4.2026"
+    notes: >-
+      Before the proposal. Asks for a European digital age limit of 16, and 13 with consent of the
+      parents; 483 for, 92 against, 86 abstentions.
+  - id: EDPS-OP-36-2026
+    title: "EDPS Opinion 36/2026 on the EU Kids Act"
+    body: EDPS
+    date: 2026-11-12
+    limite: false
+    url: https://www.edps.europa.eu/system/files/2026-11/2026-11-12_opinion_eu_kids_act_en.pdf
+    local: sources/advisory/EDPS-OP-36-2026_kids-act_2026-11-12.pdf
+    notes: >-
+      Digest in docs/advisory/README.md.
+  - id: EESC-INT-1139
+    title: "EESC opinion INT/1139 (in preparation)"
+    body: EESC
+    date: 2027-01-28
+    limite: false
+    url: https://www.eesc.europa.eu/en/our-work/opinions-information-reports/opinions/eu-kids-act
+    notes: >-
+      The date is the last day of the plenary session where the vote is planned. Rapporteur Michael
+      McLoughlin, co-rapporteur Pascal Debay.
+  - id: NL-KST-26643-1567
+    title: "Letter to Parliament — strategy on children’s rights online"
+    body: Netherlands
+    date: 2026-10-05
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-1275374.html
+    register: "Kamerstuk 26 643, nr. 1567"
+    notes: >-
+      General policy of the cabinet.
+  - id: NL-KST-22112-4469
+    title: "BNC-fiche EU Kids Act — first assessment by the Dutch cabinet"
+    body: Netherlands
+    date: 2026-10-30
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-1280669.html
+    register: "Kamerstuk 22 112, nr. 4469"
+    local: sources/member-states/NL-KST-22112-4469_bnc-fiche-kids-act_2026-10-30.pdf
+    notes: >-
+      Published on 18 November 2026. The main source for the Dutch position.
+  - id: NL-AH-531
+    title: "Answers to questions in Parliament on the minimum age"
+    body: Netherlands
+    date: 2026-11-02
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/ah-tk-20262027-531.html
+    register: "Aanhangsel Handelingen 2026–2027, nr. 531"
+    local: sources/member-states/NL-AH-20262027-531_answers-minimum-age_2026-11-02.pdf
+    notes: >-
+      State Secretary Aerdts, Economic Affairs and Climate.
+  - id: NL-KST-21501-33-1261
+    title: "Report of the informal Telecom Council of 12–13 October 2026, with answers"
+    body: Netherlands
+    date: 2026-11-03
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-1281367.html
+    register: "Kamerstuk 21 501-33, nr. 1261"
+    local: sources/member-states/NL-KST-21501-33-1261_report-telecom-council_2026-11-03.pdf
+    notes: >-
+      Mentions the file among other subjects.
+  - id: NL-KST-21501-34-464
+    title: "Written consultation on the Education, Youth, Culture and Sport Council"
+    body: Netherlands
+    date: 2026-11-17
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-1284279.html
+    register: "Kamerstuk 21 501-34, nr. 464"
+    local: sources/member-states/NL-KST-21501-34-464_written-consultation-eycs-council_2026-11-17.pdf
+    notes: >-
+      Before the policy debate of 20 November 2026.
+  - id: EUROCHILD-KIDS-ACT
+    title: "Eurochild’s reaction to the EU Kids Act"
+    body: Eurochild
+    date: 2026-10-26
+    limite: false
+    url: https://eurochild.org/resource/eurochilds-reaction-to-the-eu-kids-act/
+    notes: >-
+      Web page.
+  - id: EDRI-KIDS-ACT
+    title: "EDRi: \"The KIDS Act will make the internet less safe\""
+    body: EDRi
+    date: 2026-09-30
+    limite: false
+    url: https://edri.org/our-work/the-kids-act-will-make-the-internet-less-safe/
+    notes: >-
+      Web page.

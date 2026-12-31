@@ -1,0 +1,298 @@
+# ============================================================================
+# tracker.yaml — the SINGLE source of truth for this tracker's file identity.
+#
+# This is the one place that says *which* EU file this repo follows. Everything
+# else (CLAUDE.md, README.md, STATUS.md, the skills' scope checks) reads from here.
+#
+# This tracker follows file 2026/0286 (COD) — the EU Kids Act.
+# The daily routine's prompt (~/law-tracker/prompt-kids.md) mirrors the watchlist
+# below: change both together.
+# ============================================================================
+
+# --- Identity ---------------------------------------------------------------
+file_id: "2026/0286 (COD)"                # interinstitutional file number + procedure type
+short_name: "EU Kids Act"
+strand: "protection of minors online — minimum age for accounts, safety by design, AI companions and chatbots, games, app stores, age assurance, enforcement"
+
+proposal:
+  id: "COM(2026) 681"                     # Commission proposal id (without "final")
+  date: "2026-09-17"                      # ISO
+  swd: "SWD(2026) 681"                    # analysis of impacts; there is no formal impact assessment
+  celex: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026PC0681"
+  oeil: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0286(COD)"
+
+# Files that are easy to confuse with this one and must NOT be tracked here.
+# Drives the scope-guard text in CLAUDE.md/README and the skills' scope rule.
+keep_apart:
+  - file_id: "2022/2065"
+    note: "Digital Services Act and its guidelines on the protection of minors (Article 28) — tracked in its own sibling repo; this file builds on it"
+  - file_id: "2026/0356 (COD)"
+    note: "Digital Fairness Act, COM(2026) 1100 — consumer law, also with rules on minors and games; tracked in its own sibling repo"
+  - file_id: "2025/0359 (COD)"
+    note: "Digital omnibus on AI, now Regulation (EU) 2026/1744 — amends the AI Act; tracked in its own sibling repo"
+  - file_id: "2022/0155 (COD)"
+    note: "Regulation to prevent and combat child sexual abuse — a different subject"
+  - file_id: "KIDS Act (United States)"
+    note: "Bill H.R. 7757 with the same name in the United States — not EU law"
+
+legal_bases: ["Article 114 TFEU"]         # per the citations of COM(2026) 681
+
+# Existing law this file amends or builds on.
+instruments:
+  - { name: "Representative Actions Directive (amended, Art 41)", celex: "2020/1828" }
+  - { name: "Digital Services Act (enforcement, link with Art 28)", celex: "2022/2065" }
+  - { name: "AI Act (enforcement for AI companions and chatbots)", celex: "2024/1689" }
+  - { name: "General Data Protection Regulation (without prejudice)", celex: "2016/679" }
+  - { name: "Audiovisual Media Services Directive (definitions)", celex: "2010/13" }
+  - { name: "European Digital Identity Framework (wallets)", celex: "910/2014" }
+
+# The per-version operative-text file set under extracts/. EACH compromise
+# version gets one file per slice, named ST-<nnnn>-<yyyy>_<slice>.md, so
+# `git diff` between versions lines up.
+# Follows COM(2026) 681's own chapters (43 articles, nine chapters, no annexes).
+extract_slices:
+  - ch1-general                           # Arts 1–5 — subject matter, scope, definitions, circumvention, compliance plan
+  - ch2-access                            # Arts 6–7 — minimum age, access under 13
+  - ch3a-design-services                  # Arts 8–13 — safety by design: use, recommender systems, settings, contacts, games
+  - ch3b-ai-games-appstores               # Arts 14–17 — AI companions and chatbots, transactions, app stores
+  - ch3c-agency-oversight                 # Arts 18–25 (and 23a–23c) — say of minors, reporting, guardians, complaints, codes
+  - ch4-5-age-assurance                   # Arts 26–32 — parental responsibility, age assurance
+  - ch6-7-enforcement                     # Arts 33–38 — national strategies, supervision, fines, fee
+  - ch8-9-final                           # Arts 39–43 — delegated acts, committee, review, application
+  - recitals                              # all recitals
+  - memorandum                            # explanatory memorandum (Commission only)
+
+# OLP actor skeleton for STATUS.md "Where each institution stands".
+co_legislators:
+  council:
+    config: "Education, Youth, Culture and Sport (EYCS); Audiovisual and Media Working Party"
+  parliament:
+    committees_responsible: ["IMCO"]
+    committees_opinion: ["SANT", "ITRE", "CULT", "JURI", "LIBE"]
+
+# Advisory bodies that must be / have been consulted (drives the STATUS advisory table).
+advisory_bodies: ["EDPS", "EESC", "CoR"]
+
+# ============================================================================
+# Watchlist — the sources the daily tracker monitors. Consumed by
+# .claude/skills/resolve-tracker-issue (tracker_issues.py joins each flagged
+# source to its `affects` surfaces). IDs are stable: never reuse a retired one.
+# ============================================================================
+watchlist:
+  sources:
+    # --- Tier 1: institutional ---------------------------------------------
+    T1-01:
+      tier: T1
+      kind: institutional
+      label: "OEIL — Parliament procedure file 2026/0286(COD) (HTML)"
+      url: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0286(COD)"
+      document_id: OEIL-2026-0286
+      affects: [STATUS.md, TIMELINE.md, docs/institutional-positions.md]
+      notes: >-
+        Rapporteurs, committee dates, opinions and contributions of national parliaments. Entries under "Transparency" are meeting records written by members themselves: they are no proof of an appointment.
+    T1-02:
+      tier: T1
+      kind: institutional
+      label: "EUR-Lex Cellar — Commission proposal (CELEX 52026PC0681)"
+      url: "https://publications.europa.eu/resource/celex/52026PC0681"
+      document_id: COM-2026-681
+      affects: [extracts/commission/, STATUS.md, TIMELINE.md]
+      notes: >-
+        Machine-readable fallback for AWS-WAF-blocked EUR-Lex pages. Base text rarely changes; a corrigendum would show here.
+    T1-03:
+      tier: T1
+      kind: institutional
+      label: "EUR-Lex — EU Kids Act procedure history (HIS page)"
+      url: "https://eur-lex.europa.eu/legal-content/EN/HIS/?uri=CELEX:52026PC0681"
+      affects: [STATUS.md, TIMELINE.md]
+      notes: >-
+        EUR-Lex bot-blocks (202/WAF); fetch with ~/law-tracker/lib/fetch_blocked_doc.py.
+    T1-04:
+      tier: T1
+      kind: institutional
+      label: "Council register — ST 16454/2026 (first compromise text; later texts)"
+      url: "https://data.consilium.europa.eu/doc/document/ST-16454-2026-INIT/en/pdf"
+      document_id: ST-16454-2026
+      affects: [extracts/council/, docs/provisions/, STATUS.md, TIMELINE.md, docs/institutional-positions.md, data/positions.csv]
+      notes: >-
+        HIGHEST PRIORITY. ST 16454/26 is LIMITE and gives 404 on the register; 200 means it was released. New compromise texts are LIMITE too: netzpolitik.org, Agence Europe and the Kids Act Bulletin published the first one (T2-01, T2-02). A new ST version -> transcribe-council-extract skill, then cascade through provisions/positions. OUTAGE SIGNATURE: HTTP 500 + 0 bytes. Probe a control document (.../ST-9000-2025-INIT/en/pdf); if that fails too it is a host-side outage: wait and re-poll.
+    T1-05:
+      tier: T1
+      kind: institutional
+      label: "EP IMCO committee — latest documents on the EU Kids Act"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=IMCO"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        IMCO leads; rapporteurs Dóra Dávid and Laura Ballarín Cereza. Draft report and amendments appear here. Poll with ~/law-tracker/lib/ep_committee_docs.py IMCO --match-title '(?i)kids act|2026/0286|internet digital spaces'; compare each pe_ref with seen_refs. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-06:
+      tier: T1
+      kind: institutional
+      label: "EP SANT committee — latest documents on the EU Kids Act"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=SANT"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        SANT: public health; opinion, rapporteur Veronika Cifrová Ostrihoňová. Poll with ~/law-tracker/lib/ep_committee_docs.py SANT --match-title '(?i)kids act|2026/0286|internet digital spaces'; compare each pe_ref with seen_refs. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-07:
+      tier: T1
+      kind: institutional
+      label: "EP ITRE committee — latest documents on the EU Kids Act"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=ITRE"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        ITRE: industry; opinion, rapporteur Tsvetelina Penkova. Poll with ~/law-tracker/lib/ep_committee_docs.py ITRE --match-title '(?i)kids act|2026/0286|internet digital spaces'; compare each pe_ref with seen_refs. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-08:
+      tier: T1
+      kind: institutional
+      label: "EP CULT committee — latest documents on the EU Kids Act"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=CULT"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        CULT: culture and education; opinion, rapporteur Maria Guzenina. Poll with ~/law-tracker/lib/ep_committee_docs.py CULT --match-title '(?i)kids act|2026/0286|internet digital spaces'; compare each pe_ref with seen_refs. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-09:
+      tier: T1
+      kind: institutional
+      label: "EP LIBE committee — latest documents on the EU Kids Act"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=LIBE"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        LIBE: civil liberties; opinion, rapporteur Sophie Wilmès. Poll with ~/law-tracker/lib/ep_committee_docs.py LIBE --match-title '(?i)kids act|2026/0286|internet digital spaces'; compare each pe_ref with seen_refs. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-10:
+      tier: T1
+      kind: institutional
+      label: "EP JURI committee — latest documents on the EU Kids Act"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=JURI"
+      affects: [extracts/parliament/, docs/provisions/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        JURI: legal affairs; opinion, no rapporteur named. Poll with ~/law-tracker/lib/ep_committee_docs.py JURI --match-title '(?i)kids act|2026/0286|internet digital spaces'; compare each pe_ref with seen_refs. Listing gives metadata only: fetch the PDF with ~/law-tracker/lib/fetch_blocked_doc.py, then use the transcribe-parliament-extract skill.
+    T1-11:
+      tier: T1
+      kind: institutional
+      label: "Commission — questions and answers on the EU Kids Act"
+      url: "https://digital-strategy.ec.europa.eu/en/faqs/kids-act-explained"
+      document_id: FAQ-KIDS-ACT
+      affects: [STATUS.md, TIMELINE.md, docs/commission-proposal.md]
+      notes: >-
+        Explanation by the Commission. Only a change in substance counts.
+    T1-12:
+      tier: T1
+      kind: institutional
+      label: "EESC — opinion INT/1139 EU Kids Act"
+      url: "https://www.eesc.europa.eu/en/our-work/opinions-information-reports/opinions/eu-kids-act"
+      document_id: EESC-INT-1139
+      affects: [docs/advisory/, STATUS.md, TIMELINE.md]
+      notes: >-
+        Mandatory opinion, rapporteur Michael McLoughlin; plenary 27-28 January 2027.
+    T1-13:
+      tier: T1
+      kind: institutional
+      label: "CoR — opinions (listing)"
+      url: "https://www.cor.europa.eu/en/our-work/opinions"
+      affects: [docs/advisory/, STATUS.md, TIMELINE.md]
+      notes: >-
+        The Council asked for an opinion by 5 February 2027. Listing page: only a title that names the EU Kids Act, child safety online or 2026/0286 is a hit.
+    T1-14:
+      tier: T1
+      kind: institutional
+      label: "EDPS — opinions (listing)"
+      url: "https://www.edps.europa.eu/data-protection/our-work/our-work-by-type/opinions_en"
+      document_id: EDPS-OP-36-2026
+      affects: [docs/advisory/, STATUS.md, TIMELINE.md]
+      notes: >-
+        Opinion 36/2026 is on file. Listing page: only a title that names the EU Kids Act or 2026/0286 is a hit.
+    T1-15:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — all publications with 'KIDS Act'"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(cql.textAndIndexes=%22KIDS%20Act%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/member-state-positions.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Full-text query, newest first. Many hits mention the act only in passing; open the document before filing it as relevant. Overlaps T1-16 to T1-18: one issue per document.
+    T1-16:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — dossier 22112 (BNC-fiches)"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(w.dossiernummer==%2222112%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/member-state-positions.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        The BNC-fiche is nr. 4469. Later letters on the file can appear here.
+    T1-17:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — dossier 21501-34 (Raad voor Onderwijs, Jeugd, Cultuur en Sport)"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(w.dossiernummer==%2221501-34%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/member-state-positions.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Annotated agendas, reports and written consultations. The file is handled in this Council formation.
+    T1-18:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — dossier 21501-33 (Raad voor Vervoer, Telecommunicatie en Energie)"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(w.dossiernummer==%2221501-33%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/member-state-positions.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        The Telecom Council also discusses the protection of minors online.
+    # --- Tier 2: stakeholder / analysis -------------------------------------
+    T2-01:
+      tier: T2
+      kind: stakeholder
+      label: "EU Kids Act Bulletin — newsletter RSS"
+      url: "https://eukidsact.substack.com/feed"
+      affects: [STATUS.md, TIMELINE.md, docs/stakeholders.md, docs/institutional-positions.md]
+      notes: >-
+        Newsletter devoted to this file. Secondary source only: use it to spot a step or a leaked text, confirm on Tier 1. A date that rests on it alone is marked as not confirmed.
+    T2-02:
+      tier: T2
+      kind: stakeholder
+      label: "netzpolitik.org (DE) — RSS"
+      url: "https://netzpolitik.org/feed/"
+      affects: [extracts/council/, STATUS.md, TIMELINE.md, docs/stakeholders.md]
+      notes: >-
+        German-language. Published ST 16454/26. General feed: only items that name the Kids Act are relevant.
+    T2-03:
+      tier: T2
+      kind: stakeholder
+      label: "Lisbon Council — The Kids Act Journey"
+      url: "https://socialmediaban.lisboncouncil.net/kids-act-journey"
+      affects: [STATUS.md, TIMELINE.md]
+      notes: >-
+        Overview of steps by a think tank. Secondary source only; its dates can be off.
+    T2-04:
+      tier: T2
+      kind: stakeholder
+      label: "Eurochild — news"
+      url: "https://eurochild.org/news/"
+      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        Network of children’s rights organisations.
+    T2-05:
+      tier: T2
+      kind: stakeholder
+      label: "EDRi — RSS"
+      url: "https://edri.org/feed/"
+      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        Digital rights network; opposes age gates.
+    T2-06:
+      tier: T2
+      kind: stakeholder
+      label: "5Rights Foundation — news"
+      url: "https://5rightsfoundation.com/news/"
+      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        Children’s rights in the digital environment.
+    T2-07:
+      tier: T2
+      kind: stakeholder
+      label: "BEUC — press releases"
+      url: "https://www.beuc.eu/press-releases"
+      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        European consumer organisation. No statement on this act on file yet.
+    T2-08:
+      tier: T2
+      kind: stakeholder
+      label: "Eunews (IT) — EU institutional news RSS"
+      url: "https://www.eunews.it/feed/"
+      affects: [STATUS.md, TIMELINE.md, docs/institutional-positions.md]
+      notes: >-
+        Italian-language. Secondary source only: use it to spot a step, confirm on Tier 1.
