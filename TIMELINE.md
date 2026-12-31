@@ -42,6 +42,6 @@
 
 | Date | Event | Source |
 |---|---|---|
-| 2027-01-27 | *Planned:* EESC plenary session (until 28 January), vote on opinion INT/1139 | [EESC](https://www.eesc.europa.eu/en/our-work/opinions-information-reports/opinions/eu-kids-act) |
+| 2027-01-28 | *Planned:* EESC plenary session (27–28 January), vote on opinion INT/1139 | [EESC](https://www.eesc.europa.eu/en/our-work/opinions-information-reports/opinions/eu-kids-act) |
 | 2027-02-05 | *Planned:* date by which the Council asked for the opinion of the Committee of the Regions | [ST 14416/26](sources/README.md#council) |
 | 2027-02-16 | *Planned:* deadline for amendments in IMCO | [Oeil](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2026/0286(COD)) |
